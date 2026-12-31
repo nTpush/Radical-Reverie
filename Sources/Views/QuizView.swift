@@ -169,7 +169,16 @@ private struct QuizOptionRow: View {
 
     private func stepChip(_ step: QuizStep) -> some View {
         HStack(spacing: 5) {
-            RootGlyphView(text: step.text, size: 16, color: Theme.ink)
+            if step.text.count > 2 {
+                // 长步骤说明（如「末笔识别码」）：小号文字，避免挤压截断
+                Text(step.text)
+                    .font(.system(size: 12))
+                    .foregroundColor(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            } else {
+                RootGlyphView(text: step.text, size: 16, color: Theme.ink)
+            }
             Text(step.key.uppercased())
                 .font(.system(size: 11, weight: .medium, design: .monospaced))
                 .foregroundColor(Theme.zoneColor(DataStore.shared.zone(for: step.key)))
