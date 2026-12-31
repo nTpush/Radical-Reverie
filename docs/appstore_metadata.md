@@ -72,7 +72,7 @@
 
 ## App 隐私（隐私标签）填写结论
 
-- Privacy Policy URL（必填）：`https://raw.githubusercontent.com/nTpush/Radical-Reverie/main/docs/privacy_policy.md`
+- Privacy Policy URL（必填）：`https://raw.githubusercontent.com/nTpush/Radical-Reverie/main/docs/privacy_policy.html`
 - 隐私标签：选择「**不收集数据（Data Not Collected）**」——App 无任何数据收集，因此无需逐项声明数据类型。
 - 权限目的字符串：无需填写（App 不请求任何权限）。
 
