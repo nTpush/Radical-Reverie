@@ -83,3 +83,10 @@
 - Category：Primary = 教育（Education）；Secondary 可选 图书（Books）或 工具（Utilities）。
 - Content Rights：选「本 App 不包含第三方内容（No）」。
 - License Agreement：保持 Apple's Standard License Agreement 默认。
+
+## App Store 截图（6.9"）
+
+- 尺寸：1320 × 2868（iPhone 16 Pro Max 模拟器实机截取，状态栏 9:41 / 满电）
+- 目录：`appstore_screenshots/`
+- 上传顺序建议：`02_exhibit.png`（拆字陈列，首图）→ `03_quiz.png`（四选一辨认）→ `04_objects.png`（老物件陈列）→ `01_cover.png`（封面）
+- 截图辅助：ContentView 支持 `SHOT_TAB` 环境变量直达指定页（仅冷启动读取，供日后重拍截图用）
