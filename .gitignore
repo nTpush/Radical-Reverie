@@ -13,3 +13,4 @@ build/
 
 # 沙盒临时
 *.tmp
+*.miora
