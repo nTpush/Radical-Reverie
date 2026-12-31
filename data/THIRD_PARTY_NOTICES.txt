@@ -1,0 +1,102 @@
+五笔 86 版离线数据集 · 第三方来源与许可声明
+================================================
+
+本数据集由 build_wubi86_3500.py 从下列开源来源交叉生成、过滤与校正，
+可自由用于个人及商业项目（含随 App 内置与再分发），但须保留以下署名与许可文本。
+
+----------------------------------------------------------------
+1. 86 版编码（全码 / 简码）
+   项目：gopherlib/wubi
+   文件：dict/dict_86.go
+   来源：https://github.com/gopherlib/wubi
+   许可：MIT License
+   Copyright (c) 2023 cn-lib
+
+   MIT License
+
+   Copyright (c) 2023 cn-lib
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+----------------------------------------------------------------
+2. 拆字字根序列 / 25 键字根口诀 / 一级简码
+   项目：aardio/wubi-lex
+   文件：sepllingData/86.txt、lib/wubi/table.aardio
+   来源：https://github.com/aardio/wubi-lex
+   许可：MIT License
+   Copyright (c) 2019 aardio
+
+   MIT License
+
+   Copyright (c) 2019 aardio
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+----------------------------------------------------------------
+3. 3500 汉字表
+   规范：《通用规范汉字表》一级字 3500 字（国家语言文字工作委员会发布）
+   获取：https://github.com/yanpqi/caiwubi/blob/master/chinese.txt（MIT）
+   说明：字表为国家公开发布的规范内容，按规范表顺序排列，非字频表。
+
+----------------------------------------------------------------
+4. 字根字形字体（可选，用于显示拆字序列中的私有区字根）
+   项目：aardio/wubi-lex → wubi-lex-etymon-v5.otf
+   字体名：wubiLexEtymon, Version 2.00 (March 11, 2020)
+   下载：http://wubi.aardio.com/download/spelling/fonts/wubi-lex-etymon-v5.lzma
+   原型：以 Adobe Source Han Sans 字型为蓝本裁切字根字形
+   许可：SIL Open Font License 1.1（完整文本见 OFL-1.1.txt）
+   Copyright 2014, 2015, 2018 Adobe (http://www.adobe.com/),
+   with Reserved Font Name 'Source'.
+
+   允许随商业 App 内置、嵌入、再分发，不得单独售卖字体本身。
+   本文件原样使用、未修改字体名称或字形。
+
+----------------------------------------------------------------
+使用边界（不属于上述许可覆盖，需另行注意）
+- 不得冒用「王码」「五笔字型」等商标作为自有品牌或暗示官方授权。
+- 史料文字与人物肖像、真实产品截图须另行处理：自绘复刻、注明出处，
+  不使用未经授权的肖像、报影与商标 logo。
+- 本数据集刻意未使用 GPLv3 许可的 iHTCboy/iWuBi 码表，避免传染性许可。
+
+----------------------------------------------------------------
+数据已知事项（上线前处理）
+- 78 条字根序列与全码长度不一致，已标记 needsReview=true。
+- 拆字序列含 95 种私有区字形、共 2931 处；wubi-lex-etymon-v5.otf
+  覆盖其中 92 种、2862 处（97.6%），可直接以该字体渲染真实字根图形。
+  剩余 3 种（U+E816 63 处 / U+E826 5 处 / U+E82B 1 处）不在字体 cmap 内，
+  需替换为文字标注或自绘图形（如「末笔横 · 左右型 → G」）。
+- 已按官方 25 个一级简码过滤开源码表中的单字母容错码冲突。
+
+建议：将本文件随 App bundle 附带，或在 App「关于 / 致谢」页展示同等署名与许可信息。

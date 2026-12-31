@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字根旧梦 · 必备图片清单与上交</title>
+<style>
+:root{--bg:#E1EAF3;--panel:#FFFFFF;--panel2:#F1F6FA;--line:#D5E0EC;--ink:#1B2733;--muted:#667A8E;--accent:#2E6DA4;--gold:#9A6B2D;--green:#1E8A6E;--warn:#A55E22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:15px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+.sub{color:var(--muted);font-size:12px;margin-bottom:16px}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+.bar{height:8px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:.2s}
+.stat{font-size:12px;color:var(--muted)}
+.tip{font-size:12px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-top:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.card.done{border-color:#BBD8C7}
+.card.active{border-color:var(--accent);box-shadow:0 0 0 2px #E1EEF9}
+.row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.name{font-weight:600;font-size:14px}
+.badge{font-size:10px;padding:1px 7px;border-radius:4px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.badge.ok{color:var(--green);border-color:#BBD8C7;background:#EAF5EE}
+.badge.must{color:var(--warn);border-color:#EED4B5;background:#FFF5E9}
+.meta{font-size:11px;color:var(--muted);margin-top:3px}
+code{font:11px 'SF Mono',ui-monospace,Menlo,monospace;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+textarea{width:100%;min-height:74px;resize:vertical;margin-top:10px;background:#FCFDFE;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:12px/1.6 inherit;color:var(--ink);outline:none}
+textarea:focus{border-color:var(--accent)}
+.ops{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 11px;font:12px inherit;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.mini{padding:3px 8px;font-size:11px}
+input[type=file]{font-size:11px;max-width:250px}
+.preview{display:none;align-items:center;gap:12px;margin-top:10px;padding:8px;background:var(--panel2);border:1px solid var(--line);border-radius:6px}
+.preview.show{display:flex}
+.preview img{width:66px;height:66px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:5px}
+.preview .info{font-size:11px;color:var(--muted);flex:1}
+.dim-warn{color:var(--warn)}
+.dim-ok{color:var(--green)}
+.saved-thumb{display:none;align-items:center;gap:10px;margin-top:8px}
+.saved-thumb.show{display:flex}
+.saved-thumb img{width:56px;height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:5px;cursor:zoom-in}
+details{margin:8px 0 18px}
+summary{cursor:pointer;color:var(--accent);font-size:13px;padding:6px 0}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--accent);color:var(--ink);box-shadow:0 4px 16px rgba(27,39,51,.12);padding:8px 16px;border-radius:20px;font-size:12px;display:none;z-index:90}
+#lightbox{position:fixed;inset:0;background:rgba(27,39,51,.55);display:none;align-items:center;justify-content:center;z-index:80;padding:24px;cursor:zoom-out}
+#lightbox.show{display:flex}#lightbox img{max-width:92vw;max-height:92vh;background:#fff;border-radius:6px}
+</style></head><body><div class="wrap">
+<h1>字根旧梦 · 必备图片清单与上交</h1>
+<div class="sub">复制提示词 → 生成图片 → 点某张卡片的「粘贴图片」后直接 <b>⌘V 粘贴</b>，或点击「选择图片」（默认自动去右下角水印并按规格裁切）→ 预览确认 → 点「确认提交」才写入 App 目录。未点提交不会落盘。</div>
+<div class="hero">
+  <div class="row"><span class="name">上架与第一版进度</span><span class="stat" id="stat"></span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="stat" id="statOpt"></div>
+  <div class="tip">提交后直接写入对应 <code>assets/...</code> 路径，工作台「素材 → App 使用中」同步可见；已提交项可随时替换。若从访达双击以 <code>file://</code> 打开本页，仅能复制提示词，提交需在工作台「HTML 页面」中运行。</div>
+</div>
+<h2>一、上架硬必须 · 4 项 <span class="badge must">必做</span></h2><div id="gMust"></div>
+<h2>二、老物件卡 · 前 6 张第一版必做 <span class="badge must">必做</span></h2><div id="gObjects"></div>
+<details><summary>三、可选 · 老物件卡后 8 张（后续补充）</summary><div id="gOpt" style="margin-top:10px"></div></details>
+<div class="tip">另有 4 个可选页面槽位（封面主图 / 字根墙背景 / 陈列配图 / 年代卡配图）已由 <code>assets/images/app_background.jpg</code> 统一覆盖，不必单独出图。</div>
+</div>
+<div id="toast"></div><div id="lightbox"><img id="lbImg" alt=""></div>
+<script id="items" type="application/json">[{"id":"icon","group":"must","name":"App 图标（1024 主图标）","use":"App Store 与 Xcode AppIcon；必须无透明通道","spec":"1024×1024 · PNG/JPEG · 不透明","path":"assets/icons/AppIcon_1024.png","prompt":"为纪念型 iOS App《字根旧梦》设计一枚 1024×1024 正方形应用图标，无透明通道。近黑暖调桌面为底（#151411），中央是一枚正面平视的复古米色机械键帽（#C8AE88），表面只有简洁凹刻的十字定位线，不刻任何文字与字根；边缘有轻微磨损与柔和侧光，细暗金线（#8E744C）沿键帽外缘勾边，右上角露出一角泛黄旧纸（#F2E8D5）。整体沉静有年代感，构图居中、留白克制。不要文字、不要汉字、不要水印、不要透明背景。"},{"id":"shot1","group":"must","name":"App Store 截图 1 · 封面 / 字根墙","use":"展示纪念气质与 25 键字根墙","spec":"1290×2796（6.7\"）或 1320×2868（6.9\"）· JPEG/PNG","path":"assets/screenshots/01_cover.jpg","prompt":"《字根旧梦》iOS 启动封面视觉稿，竖屏 1290×2796，深色怀旧氛围。背景为近黑暖调桌面（#151411）与远景虚化的米色键帽机械键盘，右上与右下角露出泛黄旧纸边（#F2E8D5）与细暗金曲线（#8E744C）；上方与中部保留大面积安静暗区，用于叠放 App 的真实标题与按钮。画面不要出现任何文字、汉字、按钮或界面控件，不要水印与 logo；质感细腻、低对比、克制留白。"},{"id":"shot2","group":"must","name":"App Store 截图 2 · 拆字陈列","use":"展示单字拆字展示卡","spec":"1290×2796（6.7\"）或 1320×2868（6.9\"）· JPEG/PNG","path":"assets/screenshots/02_exhibit.jpg","prompt":"《字根旧梦》iOS「拆字陈列」页面背景视觉稿，竖屏 1290×2796。近黑暖调桌面上，底部放置虚化的复古米色机械键盘一角，旁侧有泛黄旧纸卡边与暗金细线；中部留出干净的深色区域，用于叠放单字拆字展示卡（字根字形与按键由 App 真实数据渲染）。不要任何文字、汉字、字根字符、按钮或水印，色板参考 #151411 / #C8AE88 / #F2E8D5 / #8E744C。"},{"id":"shot3","group":"must","name":"App Store 截图 3 · 四选一辨认","use":"展示随机出题、不计分的辨认玩法","spec":"1290×2796（6.7\"）或 1320×2868（6.9\"）· JPEG/PNG","path":"assets/screenshots/03_quiz.jpg","prompt":"《字根旧梦》iOS「四选一辨认」页面背景视觉稿，竖屏 1290×2796。深色怀旧桌面，右下角虚化的旧键帽与泛黄纸边，细暗金弧线点缀；中上部留出大面积均匀暗区，供 App 叠放大字与四个选项卡片。不要任何文字、汉字、字母、数字、按钮或水印，色板参考 #151411 / #C8AE88 / #F2E8D5 / #8E744C。"},{"id":"m5_字根表贴纸","group":"must","name":"老物件卡 01 · 字根表贴纸","use":"第一版必做 · 对应 content.json m5_字根表贴纸","spec":"1000×1000 · PNG/JPEG · 建议浅米或深色底","path":"assets/objects/01_m5_字根表贴纸.png","prompt":"为纪念型 App《字根旧梦》的老物件卡配一张静物图，1000×1000 正方形，泛黄旧纸（#F2E8D5）或近黑木质桌面（#151411）作底，柔和自然侧光、轻微颗粒与年代感，构图居中、留白克制，不要任何文字、汉字、水印或 logo。压在老键盘上沿的一张「字根表贴纸」：四角微卷、边缘被手掌磨得起毛，纸面只有模糊的表格线条与色块，不出现可读文字。"},{"id":"m5_机械键盘","group":"must","name":"老物件卡 02 · 机械键盘","use":"第一版必做 · 对应 content.json m5_机械键盘","spec":"1000×1000 · PNG/JPEG · 建议浅米或深色底","path":"assets/objects/02_m5_机械键盘.png","prompt":"为纪念型 App《字根旧梦》的老物件卡配一张静物图，1000×1000 正方形，泛黄旧纸（#F2E8D5）或近黑木质桌面（#151411）作底，柔和自然侧光、轻微颗粒与年代感，构图居中、留白克制，不要任何文字、汉字、水印或 logo。80—90 年代的米色机械键盘俯拍：键帽被手指磨得发白发亮，个别键帽边缘有轻微磨损，键帽上不要可读字符。"},{"id":"m5_3.5 寸软盘","group":"must","name":"老物件卡 03 · 3.5 寸软盘","use":"第一版必做 · 对应 content.json m5_3.5 寸软盘","spec":"1000×1000 · PNG/JPEG · 建议浅米或深色底","path":"assets/objects/03_m5_3.5_寸软盘.png","prompt":"为纪念型 App《字根旧梦》的老物件卡配一张静物图，1000×1000 正方形，泛黄旧纸（#F2E8D5）或近黑木质桌面（#151411）作底，柔和自然侧光、轻微颗粒与年代感，构图居中、留白克制，不要任何文字、汉字、水印或 logo。一枚 90 年代常见的 3.5 寸黑色塑料软盘：金属滑盖与空白手写标签纸，标签上只有横线，无文字。"},{"id":"m5_CCDOS 绿屏","group":"must","name":"老物件卡 04 · CCDOS 绿屏","use":"第一版必做 · 对应 content.json m5_CCDOS 绿屏","spec":"1000×1000 · PNG/JPEG · 建议浅米或深色底","path":"assets/objects/04_m5_CCDOS_绿屏.png","prompt":"为纪念型 App《字根旧梦》的老物件卡配一张静物图，1000×1000 正方形，泛黄旧纸（#F2E8D5）或近黑木质桌面（#151411）作底，柔和自然侧光、轻微颗粒与年代感，构图居中、留白克制，不要任何文字、汉字、水印或 logo。80 年代风格的绿色单色 CRT 显示器：屏幕发出柔和磷光，屏上只有模糊的矩形光标块与细扫描线，无可读文字。"},{"id":"m5_WPS 1.0","group":"must","name":"老物件卡 05 · WPS 1.0","use":"第一版必做 · 对应 content.json m5_WPS 1.0","spec":"1000×1000 · PNG/JPEG · 建议浅米或深色底","path":"assets/objects/05_m5_WPS_1.0.png","prompt":"为纪念型 App《字根旧梦》的老物件卡配一张静物图，1000×1000 正方形，泛黄旧纸（#F2E8D5）或近黑木质桌面（#151411）作底，柔和自然侧光、轻微颗粒与年代感，构图居中、留白克制，不要任何文字、汉字、水印或 logo。80 年代末 DOS 时代的中文字处理软件画面：深色显示器上显示简洁的菜单框线与空白文档区，无可读文字。"},{"id":"m5_金山打字通","group":"must","name":"老物件卡 06 · 金山打字通","use":"第一版必做 · 对应 content.json m5_金山打字通","spec":"1000×1000 · PNG/JPEG · 建议浅米或深色底","path":"assets/objects/06_m5_金山打字通.png","prompt":"为纪念型 App《字根旧梦》的老物件卡配一张静物图，1000×1000 正方形，泛黄旧纸（#F2E8D5）或近黑木质桌面（#151411）作底，柔和自然侧光、轻微颗粒与年代感，构图居中、留白克制，不要任何文字、汉字、水印或 logo。90 年代末 CRT 显示器上的打字练习软件氛围：屏幕上是一排排模糊的键位方块与跳动光标，无可读文字。"},{"id":"m5_5.25 寸大软盘","group":"opt","name":"老物件卡 07 · 5.25 寸大软盘","use":"后续补充 · 对应 content.json m5_5.25 寸大软盘","spec":"1000×1000 · PNG/JPEG · 建议浅米或深色底","path":"assets/objects/07_m5_5.25_寸大软盘.png","prompt":"为纪念型 App《字根旧梦》的老物件卡配一张静物图，1000×1000 正方形，泛黄旧纸（#F2E8D5）或近黑木质桌面（#151411）作底，柔和自然侧光、轻微颗粒与年代感，构图居中、留白克制，不要任何文字、汉字、水印或 logo。更早一代的 5.25 寸大软盘：黑色盘片套在泛黄纸袋里，纸袋有手写横线但无文字，年代感陈旧。"},{"id":"m5_针式打印机与连续打印纸","group":"opt","name":"老物件卡 08 · 针式打印机与连续打印纸","use":"后续补充 · 对应 content.json m5_针式打印机与连续打印纸","spec":"1000×1000 · PNG/JPEG · 建议浅米或深色底","path":"assets/objects/08_m5_针式打印机与连续打印纸.png","prompt":"为纪念型 App《字根旧梦》的老物件卡配一张静物图，1000×1000 正方形，泛黄旧纸（#F2E8D5）或近黑木质桌面（#151411）作底，柔和自然侧光、轻微颗粒与年代感，构图居中、留白克制，不要任何文字、汉字、水印或 logo。90 年代办公室里的针式打印机与连续打印纸：纸边一排排小孔、撕口留着毛边，无可读文字。"},{"id":"m5_286 机箱与绿屏","group":"opt","name":"老物件卡 09 · 286 机箱与绿屏","use":"后续补充 · 对应 content.json m5_286 机箱与绿屏","spec":"1000×1000 · PNG/JPEG · 建议浅米或深色底","path":"assets/objects/09_m5_286_机箱与绿屏.png","prompt":"为纪念型 App《字根旧梦》的老物件卡配一张静物图，1000×1000 正方形，泛黄旧纸（#F2E8D5）或近黑木质桌面（#151411）作底，柔和自然侧光、轻微颗粒与年代感，构图居中、留白克制，不要任何文字、汉字、水印或 logo。80—90 年代的米白色 286 机箱配绿色 CRT 屏：机箱有轻磨损与散热孔，屏幕幽绿微亮，无文字。"},{"id":"m5_UCDOS","group":"opt","name":"老物件卡 10 · UCDOS","use":"后续补充 · 对应 content.json m5_UCDOS","spec":"1000×1000 · PNG/JPEG · 建议浅米或深色底","path":"assets/objects/10_m5_UCDOS.png","prompt":"为纪念型 App《字根旧梦》的老物件卡配一张静物图，1000×1000 正方形，泛黄旧纸（#F2E8D5）或近黑木质桌面（#151411）作底，柔和自然侧光、轻微颗粒与年代感，构图居中、留白克制，不要任何文字、汉字、水印或 logo。90 年代电脑里常见的中文平台启动画面氛围：深色屏幕上只有稀疏的点阵框线与暗绿光晕，无可读文字。"},{"id":"m5_汉卡","group":"opt","name":"老物件卡 11 · 汉卡","use":"后续补充 · 对应 content.json m5_汉卡","spec":"1000×1000 · PNG/JPEG · 建议浅米或深色底","path":"assets/objects/11_m5_汉卡.png","prompt":"为纪念型 App《字根旧梦》的老物件卡配一张静物图，1000×1000 正方形，泛黄旧纸（#F2E8D5）或近黑木质桌面（#151411）作底，柔和自然侧光、轻微颗粒与年代感，构图居中、留白克制，不要任何文字、汉字、水印或 logo。插在电脑主板扩展槽里的「汉卡」硬件卡：绿色电路板、芯片与金属接口，旁有泛黄说明书一角，无文字。"},{"id":"m5_智能 ABC","group":"opt","name":"老物件卡 12 · 智能 ABC","use":"后续补充 · 对应 content.json m5_智能 ABC","spec":"1000×1000 · PNG/JPEG · 建议浅米或深色底","path":"assets/objects/12_m5_智能_ABC.png","prompt":"为纪念型 App《字根旧梦》的老物件卡配一张静物图，1000×1000 正方形，泛黄旧纸（#F2E8D5）或近黑木质桌面（#151411）作底，柔和自然侧光、轻微颗粒与年代感，构图居中、留白克制，不要任何文字、汉字、水印或 logo。90 年代初的拼音输入法教学氛围：键盘与一旁摊开的泛黄练习纸，纸上只有格线无文字。"},{"id":"m5_五笔教材 / 手抄口诀本","group":"opt","name":"老物件卡 13 · 五笔教材 / 手抄口诀本","use":"后续补充 · 对应 content.json m5_五笔教材 / 手抄口诀本","spec":"1000×1000 · PNG/JPEG · 建议浅米或深色底","path":"assets/objects/13_m5_五笔教材_手抄口诀本.png","prompt":"为纪念型 App《字根旧梦》的老物件卡配一张静物图，1000×1000 正方形，泛黄旧纸（#F2E8D5）或近黑木质桌面（#151411）作底，柔和自然侧光、轻微颗粒与年代感，构图居中、留白克制，不要任何文字、汉字、水印或 logo。80—90 年代的五笔教材与手抄口诀本：扉页空白、书角翻得起了毛边，旁边放着一支旧圆珠笔，无可读文字。"},{"id":"m5_四通中英文打字机","group":"opt","name":"老物件卡 14 · 四通中英文打字机","use":"后续补充 · 对应 content.json m5_四通中英文打字机","spec":"1000×1000 · PNG/JPEG · 建议浅米或深色底","path":"assets/objects/14_m5_四通中英文打字机.png","prompt":"为纪念型 App《字根旧梦》的老物件卡配一张静物图，1000×1000 正方形，泛黄旧纸（#F2E8D5）或近黑木质桌面（#151411）作底，柔和自然侧光、轻微颗粒与年代感，构图居中、留白克制，不要任何文字、汉字、水印或 logo。80—90 年代常见的四通中英文打字机：米灰机身、圆形字球与色带，桌上有泛黄纸页，无可读文字。"}]</script>
+<script>
+const APP='忆五笔' /* 文件夹名，用于本地接口；显示名为「字根旧梦」 */, ITEMS=JSON.parse(document.getElementById('items').textContent);
+const $=s=>document.getElementById(s.slice(1));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const api=(p,t)=>'/api/file?'+new URLSearchParams({app:APP,path:p}).toString()+(t?'&t='+t:'');
+const local=p=>'../'+p;
+const assetUrl=(p,t)=>location.protocol.startsWith('http')?api(p,t):local(p);
+let files=new Set(), toastTimer=null, activeId=null;
+const pasteTargets={};
+function setActive(id){
+  activeId=id;
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('active',c.id==='item-'+id));
+}
+function toast(msg){const e=$('#toast');e.textContent=msg;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',2600)}
+async function loadState(){
+  if(!location.protocol.startsWith('http')) return;
+  const d=await (await fetch('/api/state?'+new URLSearchParams({app:APP}))).json();
+  files=new Set((d.files||[]).map(f=>f.path));
+}
+function readImage(file){
+  return new Promise((res,rej)=>{
+    const img=new Image();
+    img.onload=()=>res(img);
+    img.onerror=()=>rej(new Error('无法读取图片'));
+    img.src=URL.createObjectURL(file);
+  });
+}
+function canvasOf(img){
+  const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
+  c.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0);
+  return c;
+}
+// 去除 AI 生成图右下角水印：取上方相邻暗纹理块，做亮度对齐 + 羽化合成
+function removeWatermark(img){
+  const W=img.naturalWidth,H=img.naturalHeight,c=canvasOf(img),ctx=c.getContext('2d',{willReadFrequently:true});
+  const x0=Math.round(W*0.805), y0=Math.round(H*0.930), x1=Math.round(W*0.992), y1=Math.round(H*0.995);
+  const dy=Math.round(H*0.0625), band=Math.max(4,Math.round(H*0.013));
+  if(y0-dy<0 || x1<=x0 || y1<=y0 || y1>H) return c;
+  const tw=x1-x0, th=y1-y0, sy0=y0-dy;
+  const dst=ctx.getImageData(x0,y0,tw,th);
+  const src=ctx.getImageData(x0,sy0,tw,th);
+  const top=ctx.getImageData(x0,y0-band,tw,band).data;
+  const bh=Math.min(band,H-y1), bot=bh>0?ctx.getImageData(x0,y1,tw,bh).data:top;
+  const dm=[0,0,0], sm=[0,0,0];
+  for(let i=0;i<top.length;i+=4) for(let k=0;k<3;k++) dm[k]+=top[i+k];
+  for(let i=0;i<bot.length;i+=4) for(let k=0;k<3;k++) dm[k]+=bot[i+k];
+  const dn=(top.length/4)+(bot.length/4);
+  for(let y=0;y<th;y++){ if(y<band||y>=th-band) for(let x=0;x<tw;x++){ const i=(y*tw+x)*4; for(let k=0;k<3;k++) sm[k]+=src.data[i+k]; } }
+  const sn=tw*2*Math.min(band,Math.floor(th/2));
+  const delta=[0,1,2].map(k=>dm[k]/Math.max(1,dn)-sm[k]/Math.max(1,sn));
+  const fx=Math.max(4,Math.round(W*0.017)), fy=Math.max(4,Math.round(H*0.0146));
+  for(let y=0;y<th;y++){
+    const ky=Math.min(1,Math.min(y,th-1-y)/fy);
+    for(let x=0;x<tw;x++){
+      const k=Math.min(ky,Math.min(x,tw-1-x)/fx), i=(y*tw+x)*4;
+      for(let ch=0;ch<3;ch++) dst.data[i+ch]=Math.max(0,Math.min(255,dst.data[i+ch]*(1-k)+Math.max(0,Math.min(255,src.data[i+ch]+delta[ch]))*k));
+    }
+  }
+  ctx.putImageData(dst,x0,y0);
+  return c;
+}
+function fitToSpec(src,spec){
+  const m=spec.match(/(\d+)×(\d+)/);
+  const tw=m?+m[1]:1000, th=m?+m[2]:1000;
+  const sw=src.width||src.naturalWidth, sh=src.height||src.naturalHeight;
+  const out=document.createElement('canvas'); out.width=tw; out.height=th;
+  const ctx=out.getContext('2d');
+  let note='';
+  if(th/tw>1.5 && sw/sh>0.8){
+    // 方图 → 竖屏：暗底留白，避免裁掉主体
+    ctx.fillStyle='#151411'; ctx.fillRect(0,0,tw,th);
+    const s=tw/sw, dw=tw, dh=sh*s;
+    ctx.drawImage(src,0,(th-dh)/2,dw,dh);
+    note='方形图已按暗底留白适配为竖屏';
+  }else{
+    const s=Math.max(tw/sw,th/sh), dw=sw*s, dh=sh*s;
+    ctx.drawImage(src,(tw-dw)/2,(th-dh)/2,dw,dh);
+    note='居中裁切至目标尺寸';
+  }
+  return {canvas:out,tw,th,note};
+}
+async function prepare(file,it,removeWM){
+  const img=await readImage(file);
+  const cleaned=removeWM?removeWatermark(img):canvasOf(img);
+  const {canvas,tw,th,note}=fitToSpec(cleaned,it.spec);
+  const mime=it.path.toLowerCase().endsWith('.png')?'image/png':'image/jpeg';
+  const blob=await new Promise(res=>canvas.toBlob(res,mime,0.93));
+  return {blob,url:URL.createObjectURL(blob),tw,th,note,removeWM,srcW:img.naturalWidth,srcH:img.naturalHeight};
+}
+function card(it,idx){
+  const done=files.has(it.path), t=Date.now();
+  const el=document.createElement('div');
+  el.className='card'+(done?' done':'')+(activeId===it.id?' active':''); el.id='item-'+it.id;
+  el.onclick=()=>{if(activeId!==it.id)setActive(it.id)};
+  el.innerHTML='<div class="row"><span class="badge">'+(idx+1)+'</span><span class="name">'+esc(it.name)+'</span>'+
+    '<span class="badge '+(done?'ok':'must')+'">'+(done?'已提交':'待提交')+'</span>'+
+    (it.group==='must'?'<span class="badge must">必备</span>':'<span class="badge">可选</span>')+'</div>'+
+    '<div class="meta">'+esc(it.use)+'　·　'+esc(it.spec)+'</div>'+
+    '<div class="meta">落盘路径：<code>'+esc(it.path)+'</code></div>'+
+    '<textarea id="p-'+it.id+'" spellcheck="false">'+esc(it.prompt)+'</textarea>'+
+    '<div class="ops"><button class="mini" data-act="copy">复制提示词</button>'+
+    '<button class="mini" data-act="paste">粘贴图片</button>'+
+    '<label class="mini" style="border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer;font-size:11px">选择图片<input id="f-'+it.id+'" type="file" accept="image/png,image/jpeg,image/webp" style="display:none"></label>'+
+    '<label style="font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="wm-'+it.id+'"'+(it.id==='icon'?'':' checked')+'>自动去水印 + 裁切</label>'+
+    '<button class="mini primary" data-act="submit" disabled>确认提交到 App</button></div>'+
+    '<div class="preview" id="pv-'+it.id+'"><img id="pi-'+it.id+'" alt="预览"><div class="info" id="ps-'+it.id+'"></div></div>'+
+    '<div class="saved-thumb'+(done?' show':'')+'" id="sv-'+it.id+'"><img id="si-'+it.id+'" src="'+(done?assetUrl(it.path,t):'')+'" alt="已提交"><span class="meta">已落盘，可点图查看或重新选择替换</span>'+
+    (done?'<button class="mini" data-act="reveal">访达定位</button>':'')+'</div>';
+  $('#'+ (it.group==='must'?(idx<4?'gMust':'gObjects'):'gOpt')).appendChild(el);
+  el.querySelector('[data-act=copy]').onclick=async()=>{
+    const ta=$('#p-'+it.id);
+    try{await navigator.clipboard.writeText(ta.value);toast('提示词已复制')}
+    catch(e){ta.select();document.execCommand('copy');toast('提示词已复制')}
+  };
+  const fileIn=$('#f-'+it.id), wmBox=$('#wm-'+it.id), submitBtn=el.querySelector('[data-act=submit]');
+  let pending=null;
+  async function runPrepare(pasted){
+    const f=pasted||fileIn.files[0]; if(!f) return;
+    submitBtn.disabled=true; submitBtn.textContent='处理中…';
+    $('#ps-'+it.id).textContent='正在处理图片…';
+    try{
+      pending=await prepare(f,it,wmBox.checked);
+      const pv=$('#pv-'+it.id); pv.classList.add('show');
+      $('#pi-'+it.id).src=pending.url;
+      $('#ps-'+it.id).innerHTML=esc(f.name)+' · 原图 '+pending.srcW+'×'+pending.srcH+'<br>'+
+        '处理后 <strong>'+pending.tw+'×'+pending.th+'</strong> · '+(pending.blob.size/1024).toFixed(0)+' KB<br>'+
+        '<span class="dim-ok">'+(pending.removeWM?'已去除右下角水印 · ':'保留原图 · ')+pending.note+'</span>';
+      submitBtn.disabled=!location.protocol.startsWith('http');
+      submitBtn.textContent='确认提交到 App';
+      if(submitBtn.disabled) toast('请在工作台「HTML 页面」中打开后提交');
+    }catch(e){pending=null;$('#ps-'+it.id).innerHTML='<span class="dim-warn">处理失败：'+esc(e.message)+'</span>';submitBtn.disabled=true;submitBtn.textContent='确认提交到 App'}
+  }
+  fileIn.onchange=()=>runPrepare();
+  wmBox.onchange=()=>{if(fileIn.files[0])runPrepare()};
+  pasteTargets[it.id]=f=>{setActive(it.id);runPrepare(f)};
+  el.querySelector('[data-act=paste]').onclick=()=>{setActive(it.id);toast('已选中「'+it.name+'」，请按 ⌘V 粘贴图片')};
+  submitBtn.onclick=async()=>{
+    if(!pending) return;
+    submitBtn.disabled=true; submitBtn.textContent='提交中…';
+    try{
+      const u='/api/submit-image?'+new URLSearchParams({app:APP,path:it.path});
+      const res=await fetch(u,{method:'POST',headers:{'Content-Type':pending.blob.type},body:pending.blob});
+      const j=await res.json();
+      if(!res.ok) throw new Error(j.error||'提交失败');
+      files.add(it.path); toast('已写入 '+j.path+'（'+pending.tw+'×'+pending.th+'）');
+      render();
+    }catch(e){toast('提交失败：'+e.message);submitBtn.disabled=false;submitBtn.textContent='确认提交到 App'}
+  };
+  const rv=el.querySelector('[data-act=reveal]');
+  if(rv) rv.onclick=()=>fetch('/api/reveal?'+new URLSearchParams({app:APP,path:it.path})).then(()=>toast('已在访达定位'));
+  const si=$('#si-'+it.id);
+  if(si) si.onclick=()=>{$('#lbImg').src=assetUrl(it.path,Date.now());$('#lightbox').classList.add('show')};
+}
+function render(){
+  ['gMust','gObjects','gOpt'].forEach(id=>$('#'+id).innerHTML='');
+  ITEMS.forEach((it,i)=>card(it,i));
+  const must=ITEMS.filter(x=>x.group==='must'), opt=ITEMS.filter(x=>x.group==='opt');
+  const done=must.filter(x=>files.has(x.path)).length;
+  $('#stat').textContent=done+' / '+must.length+' 项已提交';
+  $('#bar').style.width=(done/must.length*100)+'%';
+  $('#statOpt').textContent='可选老物件卡：'+opt.filter(x=>files.has(x.path)).length+' / '+opt.length+' 项已提交';
+}
+$('#lightbox').onclick=()=>$('#lightbox').classList.remove('show');
+document.addEventListener('paste',async e=>{
+  const items=e.clipboardData&&e.clipboardData.items; if(!items)return;
+  let blob=null;
+  for(const it of items){if(it.type&&it.type.startsWith('image/')){blob=it.getAsFile();break}}
+  if(!blob)return;
+  e.preventDefault();
+  const fallback=(ITEMS.find(x=>x.group==='must'&&!files.has(x.path))||ITEMS[0]).id;
+  const id=activeId&&pasteTargets[activeId]?activeId:fallback;
+  const ext=blob.type==='image/jpeg'?'jpg':blob.type==='image/webp'?'webp':'png';
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const stamp=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+  const f=new File([blob],`剪贴板_${stamp}.${ext}`,{type:blob.type||'image/png'});
+  toast('粘贴到：'+(ITEMS.find(x=>x.id===id)||{}).name);
+  pasteTargets[id](f);
+});
+loadState().then(render).catch(e=>{toast('读取状态失败');render()});
+</script></body></html>

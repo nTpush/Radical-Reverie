@@ -1,0 +1,51 @@
+{
+  "theme": {
+    "background": "#151411",
+    "surface": "#211D18",
+    "surfaceAlt": "#2C2620",
+    "ink": "#F2E8D5",
+    "inkMuted": "#A89B86",
+    "line": "#3C342A",
+    "accent": "#C8AE88",
+    "radius": 10,
+    "borderWidth": 1,
+    "pagePadding": 20,
+    "cardPadding": 14,
+    "gap": 12,
+    "fontFamily": "-apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif",
+    "monoFamily": "'SF Mono', ui-monospace, Menlo, monospace",
+    "titleSize": 28,
+    "bodySize": 15,
+    "captionSize": 11,
+    "lineHeight": 1.6,
+    "paperTexture": true,
+    "scanlines": false,
+    "shadow": false,
+    "zones": {
+      "横": "#B88D5A",
+      "竖": "#6E9E82",
+      "撇": "#7E9CB8",
+      "捺": "#C08972",
+      "折": "#A88BB0"
+    },
+    "terminal": {
+      "bg": "#081A12",
+      "fg": "#8EE4B2",
+      "dim": "#3D7C5B"
+    },
+    "backgroundImage": "assets/images/app_background.jpg",
+    "palette": {
+      "darkDesk": "#151411",
+      "paper": "#F2E8D5",
+      "paperAlt": "#DFCEB2",
+      "keycap": "#C8AE88",
+      "goldLine": "#8E744C",
+      "inkOnPaper": "#2A2520"
+    }
+  },
+  "screenOverrides": {},
+  "assetBindings": {
+    "background": "assets/images/app_background.jpg",
+    "referenceUI": "data/review/ui_reference.jpg"
+  }
+}

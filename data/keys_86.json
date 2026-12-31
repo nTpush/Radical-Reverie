@@ -1,0 +1,230 @@
+{
+  "scheme": "五笔字型86版",
+  "keys": [
+    {
+      "key": "g",
+      "position": "11",
+      "zone": "横",
+      "keyName": "王",
+      "mnemonic": "王旁青头戋（兼）五一",
+      "extraRoots": "",
+      "levelOneChar": "一"
+    },
+    {
+      "key": "f",
+      "position": "12",
+      "zone": "横",
+      "keyName": "土",
+      "mnemonic": "土士二干十寸雨",
+      "extraRoots": "",
+      "levelOneChar": "地"
+    },
+    {
+      "key": "d",
+      "position": "13",
+      "zone": "横",
+      "keyName": "大",
+      "mnemonic": "大犬三（羊）古石厂",
+      "extraRoots": "",
+      "levelOneChar": "在"
+    },
+    {
+      "key": "s",
+      "position": "14",
+      "zone": "横",
+      "keyName": "木",
+      "mnemonic": "木丁西",
+      "extraRoots": "",
+      "levelOneChar": "要"
+    },
+    {
+      "key": "a",
+      "position": "15",
+      "zone": "横",
+      "keyName": "工",
+      "mnemonic": "工戈草头右框七",
+      "extraRoots": "艹廾廿匸",
+      "levelOneChar": "工"
+    },
+    {
+      "key": "h",
+      "position": "21",
+      "zone": "竖",
+      "keyName": "目",
+      "mnemonic": "目具上止卜虎皮",
+      "extraRoots": "卜亅",
+      "levelOneChar": "上"
+    },
+    {
+      "key": "j",
+      "position": "22",
+      "zone": "竖",
+      "keyName": "日",
+      "mnemonic": "日早两竖与虫依",
+      "extraRoots": "〢刂",
+      "levelOneChar": "是"
+    },
+    {
+      "key": "k",
+      "position": "23",
+      "zone": "竖",
+      "keyName": "口",
+      "mnemonic": "口与川，字根稀",
+      "extraRoots": "",
+      "levelOneChar": "中"
+    },
+    {
+      "key": "l",
+      "position": "24",
+      "zone": "竖",
+      "keyName": "田",
+      "mnemonic": "田甲方框四车力，皿,无理码（ 〇 ）",
+      "extraRoots": "",
+      "levelOneChar": "国"
+    },
+    {
+      "key": "m",
+      "position": "25",
+      "zone": "竖",
+      "keyName": "山",
+      "mnemonic": "山由贝，下框几",
+      "extraRoots": "冂",
+      "levelOneChar": "同"
+    },
+    {
+      "key": "t",
+      "position": "31",
+      "zone": "撇",
+      "keyName": "禾",
+      "mnemonic": "禾竹一撇双人立，反文条头共三一",
+      "extraRoots": "彳夂⺮",
+      "levelOneChar": "和"
+    },
+    {
+      "key": "r",
+      "position": "32",
+      "zone": "撇",
+      "keyName": "白",
+      "mnemonic": "白手看头三二斤",
+      "extraRoots": "扌⺁",
+      "levelOneChar": "的"
+    },
+    {
+      "key": "e",
+      "position": "33",
+      "zone": "撇",
+      "keyName": "月",
+      "mnemonic": "月彡（衫）乃用家衣底",
+      "extraRoots": "彡爫",
+      "levelOneChar": "有"
+    },
+    {
+      "key": "w",
+      "position": "34",
+      "zone": "撇",
+      "keyName": "人",
+      "mnemonic": "人八登头三四里",
+      "extraRoots": "亻癶",
+      "levelOneChar": "人"
+    },
+    {
+      "key": "q",
+      "position": "35",
+      "zone": "撇",
+      "keyName": "金",
+      "mnemonic": "金勺缺点无尾鱼，犬旁留儿一点夕，氏无七（妻）",
+      "extraRoots": "钅乂",
+      "levelOneChar": "我"
+    },
+    {
+      "key": "y",
+      "position": "41",
+      "zone": "捺",
+      "keyName": "言",
+      "mnemonic": "言文方广在四一，高头一捺谁人去",
+      "extraRoots": "丶讠亠",
+      "levelOneChar": "主"
+    },
+    {
+      "key": "u",
+      "position": "42",
+      "zone": "捺",
+      "keyName": "立",
+      "mnemonic": "立辛两点六门疒",
+      "extraRoots": "",
+      "levelOneChar": "产"
+    },
+    {
+      "key": "i",
+      "position": "43",
+      "zone": "捺",
+      "keyName": "水",
+      "mnemonic": "水旁兴头小倒立",
+      "extraRoots": "氵⺌⺍",
+      "levelOneChar": "不"
+    },
+    {
+      "key": "o",
+      "position": "44",
+      "zone": "捺",
+      "keyName": "火",
+      "mnemonic": "火业头，四点米",
+      "extraRoots": "灬",
+      "levelOneChar": "为"
+    },
+    {
+      "key": "p",
+      "position": "45",
+      "zone": "捺",
+      "keyName": "之",
+      "mnemonic": "之字军盖道建底，摘礻（示）衤（衣）",
+      "extraRoots": "冖宀辶廴",
+      "levelOneChar": "这"
+    },
+    {
+      "key": "b",
+      "position": "52",
+      "zone": "折",
+      "keyName": "子",
+      "mnemonic": "子耳了也框向上",
+      "extraRoots": "孑孓卩阝凵",
+      "levelOneChar": "了"
+    },
+    {
+      "key": "n",
+      "position": "51",
+      "zone": "折",
+      "keyName": "已",
+      "mnemonic": "已半巳满不出己，左框折尸心和羽",
+      "extraRoots": "乙忄⺗",
+      "levelOneChar": "民"
+    },
+    {
+      "key": "v",
+      "position": "53",
+      "zone": "折",
+      "keyName": "女",
+      "mnemonic": "女刀九臼山朝西",
+      "extraRoots": "彐巛",
+      "levelOneChar": "发"
+    },
+    {
+      "key": "c",
+      "position": "54",
+      "zone": "折",
+      "keyName": "又",
+      "mnemonic": "又巴马，丢矢矣",
+      "extraRoots": "",
+      "levelOneChar": "以"
+    },
+    {
+      "key": "x",
+      "position": "55",
+      "zone": "折",
+      "keyName": "纟",
+      "mnemonic": "纟(慈)母无心弓和匕，幼无力",
+      "extraRoots": "纟",
+      "levelOneChar": "经"
+    }
+  ]
+}

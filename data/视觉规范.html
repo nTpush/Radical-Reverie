@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字根旧梦 · 视觉规范</title>
+<style>
+:root{--bg:#0E0D0B;--desk:#151411;--surface:#211D18;--surface2:#2C2620;--ink:#F2E8D5;--muted:#A89B86;--line:#3C342A;--accent:#C8AE88;--gold:#8E744C;--green:#8EE4B2;--paper:#F2E8D5;--paper2:#DFCEB2;--inkpaper:#2A2520}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:34px 26px 90px}
+h1{font-size:26px;letter-spacing:3px;margin:0 0 6px}h2{font-size:17px;letter-spacing:2px;margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--accent)}
+h3{font-size:13px;color:var(--ink);margin:20px 0 8px;letter-spacing:1px}
+.sub{color:var(--muted);font-size:12px;margin-bottom:18px}
+.lead{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0 8px}
+.lead b{color:var(--accent)}
+.lead p{margin:6px 0 0;color:var(--muted);font-size:12px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card .t{font-size:12px;color:var(--muted);margin-bottom:8px}
+.swatch{height:54px;border-radius:7px;border:1px solid rgba(200,174,136,.25);margin-bottom:8px}
+.tok{font:11px 'SF Mono',monospace;color:var(--accent);display:block}
+.use{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:11px;letter-spacing:1px}
+td code{font:11px 'SF Mono',monospace;color:var(--accent);background:var(--surface2);padding:1px 5px;border-radius:4px}
+.rule{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.rule:last-child{border:0}.rule .tag{flex:0 0 64px;font:10px 'SF Mono',monospace;color:var(--gold);padding-top:2px}
+.rule .no{color:#D99A7B}.rule .yes{color:var(--green)}
+.demo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.key{width:78px;height:64px;border-radius:10px;background:linear-gradient(180deg,#D8C2A0,#C8AE88);color:var(--inkpaper);border:1px solid var(--gold);box-shadow:0 4px 0 #6E5837;display:flex;align-items:center;justify-content:center;font-size:28px;font-family:'WubiRoot',serif}
+.key.z-横{background:#B88D5A}.key.z-竖{background:#6E9E82}.key.z-撇{background:#7E9CB8}.key.z-捺{background:#C08972}.key.z-折{background:#A88BB0}
+.paper{background:var(--paper);color:var(--inkpaper);border-radius:8px;padding:14px 16px;max-width:300px;position:relative;overflow:hidden}
+.paper .big{font-size:44px;text-align:center;line-height:1.2}.paper .cd{font:11px 'SF Mono',monospace;text-align:center;color:#7A6A52;letter-spacing:3px}
+.entry{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);min-width:260px}
+.entry img{width:22px;height:22px;object-fit:contain}
+.opt{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:9px;background:var(--surface2);border:1px solid var(--line);min-width:210px}
+.opt.sel{border-color:var(--green);background:#13241A}
+.opt .lb{width:22px;height:22px;border-radius:5px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:11px 'SF Mono',monospace;color:var(--accent)}
+.opt.sel .lb{background:var(--green);color:#0E1C14;border-color:var(--green)}
+.opt .sq{display:flex;gap:4px}
+.opt .sq i{font-style:normal;min-width:30px;height:28px;padding:0 5px;border-radius:5px;background:var(--desk);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px}
+.opt .sq i em{font:9px 'SF Mono',monospace;color:var(--muted);margin-left:3px}
+.fb{padding:8px 12px;border-radius:8px;border:1px solid #335B48;background:#0E2218;color:var(--green);font-size:12px;display:inline-flex;align-items:center;gap:8px}
+.fb img{width:44px;height:24px;object-fit:contain}
+.tabdemo{display:flex;background:rgba(21,20,17,.94);border:1px solid var(--line);border-radius:10px;padding:10px 14px 12px;max-width:320px}
+.tabdemo .t{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.48}
+.tabdemo .t.on{opacity:1}.tabdemo .ti{width:38px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.tabdemo .t.on .ti{background:rgba(200,174,136,.14)}
+.tabdemo img{width:22px;height:22px;object-fit:contain}
+.tabdemo span{font-size:10px;letter-spacing:1px;color:var(--muted)}
+.tabdemo .t.on span{color:var(--ink)}
+.el{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface2);font-size:10px;color:var(--muted)}
+.el img{width:34px;height:34px;object-fit:contain}.el .nm{font:10px 'SF Mono',monospace;color:var(--ink);display:block}
+.used{border-color:#3C6B54}.used .nm::after{content:" · 已用";color:var(--green)}
+.note{font-size:11px;color:var(--muted);margin-top:8px}
+</style></head><body><div class="wrap">
+<h1>字根旧梦 · 视觉规范</h1>
+<div class="sub">v1.0 · 与 <code>design.json</code>、<code>data/ui_preview.html</code> 对齐 · 磁盘目录为唯一真源，本页只作查阅，不改动 App 文件</div>
+
+<div class="lead"><b>基调：纪念优先，克制留白。</b>近黑暖木桌面 + 米色键帽 + 泛黄旧纸 + 暗金细线；没有排行榜、没有计时器、没有分数、没有红绿对错刺激。
+<p>一切视觉服务于「把字慢慢拆开看看」。每个界面最多 2–4 处装饰点缀，正文与字根永远是主角。</p></div>
+
+<h2>1 · 色彩系统（design.json）</h2>
+<div class="grid g6">
+  <div class="card"><div class="swatch" style="background:#151411"></div><span class="tok">#151411</span><span class="use">background · 桌面暗底</span></div>
+  <div class="card"><div class="swatch" style="background:#211D18"></div><span class="tok">#211D18</span><span class="use">surface · 卡片底</span></div>
+  <div class="card"><div class="swatch" style="background:#2C2620"></div><span class="tok">#2C2620</span><span class="use">surfaceAlt · 次级块</span></div>
+  <div class="card"><div class="swatch" style="background:#F2E8D5"></div><span class="tok">#F2E8D5</span><span class="use">ink / paper · 纸与正字</span></div>
+  <div class="card"><div class="swatch" style="background:#C8AE88"></div><span class="tok">#C8AE88</span><span class="use">accent · 键帽与强调</span></div>
+  <div class="card"><div class="swatch" style="background:#8E744C"></div><span class="tok">#8E744C</span><span class="use">goldLine · 暗金描边</span></div>
+</div>
+<div class="grid g4" style="margin-top:12px">
+  <div class="card"><div class="swatch" style="background:#A89B86"></div><span class="tok">#A89B86</span><span class="use">inkMuted · 说明文字</span></div>
+  <div class="card"><div class="swatch" style="background:#3C342A"></div><span class="tok">#3C342A</span><span class="use">line · 1px 分隔线</span></div>
+  <div class="card"><div class="swatch" style="background:#DFCEB2"></div><span class="tok">#DFCEB2</span><span class="use">paperAlt · 纸面次色</span></div>
+  <div class="card"><div class="swatch" style="background:#8EE4B2"></div><span class="tok">#8EE4B2</span><span class="use">terminal.fg · 温和反馈</span></div>
+</div>
+<h3>字根分区色（design.json theme.zones）</h3>
+<div class="grid g6" id="zones"></div>
+
+<h2>2 · 字体与层级</h2>
+<table><thead><tr><th>角色</th><th>字体 / 字号</th><th>用途</th></tr></thead><tbody>
+<tr><td>页面标题</td><td><code>28px</code> · 系统无衬线 · 字距 +2</td><td>各页顶栏</td></tr>
+<tr><td>正文 / 入口名</td><td><code>15px</code> · PingFang SC</td><td>入口、说明、物件名</td></tr>
+<tr><td>注释 / 键位标注</td><td><code>11px</code> · SF Mono / 系统</td><td>序号、码、键位字母</td></tr>
+<tr><td>单字大字</td><td><code>96px</code> 拆字页 / <code>82px</code> 辨认页</td><td>被拆的汉字，居中</td></tr>
+<tr><td>字根字形</td><td><code>WubiRoot</code>（<code>assets/fonts/wubi-lex-etymon-v5.otf</code>）</td><td>键帽上的字根；3 个未收录码位用 <code>assets/root_glyphs/E816/E826/E82B.png</code> 128×128 透明图代替</td></tr>
+</tbody></table>
+
+<h2>3 · 版式与尺寸（iPhone 基准 390×844）</h2>
+<div class="grid g4">
+  <div class="card"><div class="t">画布与安全区</div><b>390 × 844</b><span class="use">顶部状态区 44px；底部留白 ≥ 28px</span></div>
+  <div class="card"><div class="t">间距</div><b>pagePadding 20 · gap 12</b><span class="use">卡片内边距 14，入口行间距 10</span></div>
+  <div class="card"><div class="t">圆角 / 描边</div><b>radius 10 · border 1px</b><span class="use">手机外框 38；按钮/入口 8–12</span></div>
+  <div class="card"><div class="t">背景图</div><b>1290 × 2796</b><span class="use"><code>assets/images/app_background.jpg</code>，cover，上中部大面积暗区叠内容</span></div>
+</div>
+
+<h2>4 · 组件规范</h2>
+<h3>键帽（拆字步骤）</h3>
+<div class="card"><div class="demo">
+  <div class="key">日</div><div class="key">月</div><div class="key z-横">󰀝</div>
+  <div style="font-size:12px;color:var(--muted);max-width:420px">78×60px · 上浅下深米色渐变 <code>#D8C2A0 → #C8AE88</code> · 1px <code>#8E744C</code> 描边 · 底部 4px <code>#6E5837</code> 硬投影 · 字根 28–30px 居中 · 键位字母以 11px 等宽置于下方。按键型分区时才使用分区色。</div>
+</div></div>
+<h3>纸卡（拆字陈列）</h3>
+<div class="card"><div class="demo">
+  <div class="paper"><div class="big">明</div><div class="cd">J E G</div></div>
+  <div style="font-size:12px;color:var(--muted);max-width:420px">纸色 <code>#F2E8D5</code>，墨色 <code>#2A2520</code>，圆角 8px，柔和深色投影。折角胶带 <code>el_02_taped_note.png</code> 只放在右上角一次，不重复贴。</div>
+</div></div>
+<h3>导航条 / 入口行 / 选项卡 / 反馈条</h3>
+<div class="grid g2">
+  <div class="card"><div class="t">入口行（首页）</div><div class="entry"><img data-src="assets/icons/ui/ui_splits.png" alt=""><span style="flex:1;font-size:13px">拆字陈列<br><small style="color:var(--muted)">看看这个字是怎么拆开的</small></span><span style="color:var(--gold)">›</span></div></div>
+  <div class="card"><div class="t">选项卡（辨认页）</div><div class="opt sel"><span class="lb">B</span><span class="sq"><i>日<em>J</em></i><i>月<em>E</em></i><i style="font-size:10px">识别码<em>G</em></i></span></div></div>
+</div>
+<div class="card" style="margin-top:12px"><div class="t">温和反馈条（不计分）</div><span class="fb"><img data-src="assets/decor/el_08_green_streak.png" alt="">对了，不加分 · 只是一起认认字</span><div class="note">绿色只用于「温和确认」，不做分数、不做对错红叉；描边 <code>#335B48</code>，底色 <code>#0E2218</code>。</div></div>
+
+<h3>底部 Tab 栏（3 项，仅功能页常驻）</h3>
+<div class="card"><div class="demo">
+  <div class="tabdemo">
+    <div class="t on"><div class="ti"><img data-src="assets/icons/ui/ui_splits.png" alt=""></div><span>拆字</span></div>
+    <div class="t"><div class="ti"><img data-src="assets/icons/ui/ui_quiz.png" alt=""></div><span>辨认</span></div>
+    <div class="t"><div class="ti"><img data-src="assets/icons/ui/ui_objects.png" alt=""></div><span>旧物</span></div>
+  </div>
+  <div style="font-size:12px;color:var(--muted);max-width:520px">
+    高度 <code>78px</code>（含底部 22px 安全区）· 底色 <code>rgba(21,20,17,.94)</code> + 12px 毛玻璃 · 顶边 1px <code>#3C342A</code><br>
+    图标 <code>22×22</code> + 文字 <code>10px</code>；选中态图标衬 <code>rgba(200,174,136,.14)</code> 圆角 8px、文字 <code>#F2E8D5</code>，未选中整体 <code>opacity .48</code><br>
+    封面页不设 Tab（三个入口卡即入口）；「关于 / 隐私」放拆字页右上 <code>ui_info</code>，不占 Tab；无红点、无数字角标、无跳动动画。
+  </div>
+</div></div>
+
+<h2>5 · 小图标与装饰用法</h2>
+<h3>线性 UI 图标（192×192 RGBA，#C8AE88 2pt 圆头线）</h3>
+<div class="grid g6" id="uiIcons"></div>
+<h3>透明装饰元素（512×512 RGBA）</h3>
+<div class="grid g6" id="decorUsed"></div>
+<h3>备用元素（已落盘，暂不默认上屏）</h3>
+<div class="grid g6" id="decorSpare"></div>
+
+<h2>6 · 使用准则</h2>
+<div class="card">
+  <div class="rule"><span class="tag">克制</span><span>每屏装饰 ≤ 3 处；背景装饰透明度 <code>0.18–0.45</code>，角标 <code>0.8–0.9</code>；正文与键帽区不被覆盖。</span></div>
+  <div class="rule"><span class="tag">分层</span><span>装饰 <code>z-index:0</code>，内容 <code>z-index:1</code>；所有装饰 <code>pointer-events:none</code>，不拦截点击。</span></div>
+  <div class="rule"><span class="tag">不压字</span><span>大字号单字、拆字步骤、选项卡片上不放纹理或角标；纸卡折角只在卡片外侧空白。</span></div>
+  <div class="rule"><span class="tag">无水印</span><span>所有素材已去 AI 水印；新素材入库前须检查右下角与四边，禁止带文字、汉字、logo 的水印装饰。</span></div>
+  <div class="rule"><span class="tag">文案</span><span>「只是拆开看看」「对了，不加分」「随机出题 · 不计分」；禁止计时、分数、等级、连胜、错题本、排行榜字样。</span></div>
+  <div class="rule"><span class="tag">导航</span><span>功能页底部固定 3 Tab（拆字 / 辨认 / 旧物），封面不设 Tab；不加第 4 个「我的」「设置」或排行榜入口，关于与隐私走 <code>ui_info</code>。</span></div>
+  <div class="rule"><span class="tag">离线</span><span>全部资源走本地相对路径，不发起网络请求；文案真源 <code>content.json</code>，字库真源 <code>data/</code>，磁盘即唯一真源。</span></div>
+</div>
+
+<h2>7 · 资源索引</h2>
+<table><thead><tr><th>类别</th><th>路径</th><th>说明</th></tr></thead><tbody>
+<tr><td>色彩 / 版式 token</td><td><code>design.json</code></td><td>主题、色板、分区色、背景绑定</td></tr>
+<tr><td>背景图 / 老物件卡</td><td><code>assets/images/</code> · <code>assets/objects/</code></td><td>1290×2796 暗底；老物件卡 1000×1000</td></tr>
+<tr><td>界面小图标</td><td><code>assets/icons/ui/ui_*.png</code></td><td>6 枚线性图标（含底部 Tab 用 <code>ui_objects</code>）</td></tr>
+<tr><td>透明装饰元素</td><td><code>assets/decor/decor_*.png</code> · <code>el_*.png</code></td><td>两批共 18 枚透明 PNG</td></tr>
+<tr><td>字根补缺图</td><td><code>assets/root_glyphs/</code> + <code>data/root_glyphs.json</code></td><td>E816 / E826 / E82B</td></tr>
+<tr><td>视觉稿 / 预览</td><td><code>data/ui_preview.html</code> · <code>data/review/*_preview.png</code></td><td>4 屏界面稿与素材拼图</td></tr>
+<tr><td>上架图片清单</td><td><code>data/必备图片清单.html</code></td><td>独立流程，不影响本规范</td></tr>
+</tbody></table>
+</div>
+<script>
+const APP='忆五笔' /* 文件夹名，用于本地接口；显示名为「字根旧梦」 */;
+const src=p=>location.protocol.startsWith('http')?'/api/file?'+new URLSearchParams({app:APP,path:p}):'../'+p;
+const st=document.createElement('style');st.textContent="@font-face{font-family:'WubiRoot';src:url('"+src('assets/fonts/wubi-lex-etymon-v5.otf')+"')}";document.head.appendChild(st);
+document.querySelectorAll('[data-src]').forEach(el=>el.src=src(el.dataset.src));
+const zones=[['横','#B88D5A'],['竖','#6E9E82'],['撇','#7E9CB8'],['捺','#C08972'],['折','#A88BB0']];
+document.getElementById('zones').innerHTML=zones.map(([n,c])=>'<div class="card"><div class="swatch" style="background:'+c+'"></div><span class="tok">'+c+'</span><span class="use">'+n+' 区</span></div>').join('');
+const uiIcons=['ui_back','ui_splits','ui_quiz','ui_shuffle','ui_info','ui_objects'];
+document.getElementById('uiIcons').innerHTML=uiIcons.map(n=>'<div class="el"><img src="'+src('assets/icons/ui/'+n+'.png')+'" alt=""><span class="nm">'+n+'.png</span></div>').join('');
+const used=[['assets/decor/el_01_reticle.png','el_01_reticle'],['assets/decor/el_02_taped_note.png','el_02_taped_note'],['assets/decor/el_03_dot_matrix.png','el_03_dot_matrix'],['assets/decor/el_04_green_wave.png','el_04_green_wave'],['assets/decor/el_05_gold_target.png','el_05_gold_target'],['assets/decor/el_06_floppy.png','el_06_floppy'],['assets/decor/el_08_green_streak.png','el_08_green_streak'],['assets/decor/el_09_frame.png','el_09_frame'],['assets/decor/decor_01_keycap.png','decor_01_keycap']];
+document.getElementById('decorUsed').innerHTML=used.map(([p,n])=>'<div class="el used"><img src="'+src(p)+'" alt=""><span class="nm">'+n+'</span></div>').join('');
+const spare=['decor_02_floppy','decor_03_crt_monitor','decor_04_root_sticker','decor_05_bronze_cross','decor_06_trackball','decor_07_grid_paper','decor_08_gold_frame_paper','decor_09_keycap_coin','el_07_keycap'];
+document.getElementById('decorSpare').innerHTML=spare.map(n=>'<div class="el"><img src="'+src('assets/decor/'+n+'.png')+'" alt=""><span class="nm">'+n+'</span></div>').join('');
+</script></body></html>

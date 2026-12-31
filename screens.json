@@ -1,0 +1,67 @@
+{
+  "screens": [
+    {
+      "id": "cover",
+      "name": "封面",
+      "kind": "cover",
+      "enabled": true,
+      "slots": [
+        {"id": "cover_title", "type": "text", "label": "封面主标题 + 副题", "contentRef": "m1/m1_cover"},
+        {"id": "cover_guide", "type": "text", "label": "「翻开」按钮引导语", "contentRef": "m1/m1_open"},
+        {"id": "cover_boot", "type": "text", "label": "开机提示语", "contentRef": "m1/m1_boot"},
+        {"id": "cover_image", "type": "image", "label": "封面主图（可选）", "asset": ""}
+      ]
+    },
+    {
+      "id": "keywall",
+      "name": "字根墙",
+      "kind": "keywall",
+      "enabled": true,
+      "slots": [
+        {"id": "keywall_grid", "type": "keywall", "label": "25 键字根墙", "dataRef": "data/keys_86.json", "contentRef": "m2"},
+        {"id": "keywall_image", "type": "image", "label": "字根墙背景（可选）", "asset": ""}
+      ]
+    },
+    {
+      "id": "exhibit",
+      "name": "拆字陈列",
+      "kind": "exhibit",
+      "enabled": true,
+      "slots": [
+        {"id": "exhibit_cards", "type": "exhibit", "label": "精选字展品卡", "contentRef": "m3", "dataRef": "data/wubi86_3500.json"},
+        {"id": "exhibit_image", "type": "image", "label": "陈列配图（可选）", "asset": ""}
+      ]
+    },
+    {
+      "id": "chronicle",
+      "name": "年代记",
+      "kind": "chronicle",
+      "enabled": true,
+      "slots": [
+        {"id": "timeline", "type": "timeline", "label": "史料时间线", "contentRef": "m4"},
+        {"id": "artifacts", "type": "artifacts", "label": "老物件卡", "contentRef": "m5"}
+      ]
+    },
+    {
+      "id": "myera",
+      "name": "我的年代",
+      "kind": "myera",
+      "enabled": true,
+      "slots": [
+        {"id": "myera_questions", "type": "text", "label": "三问与引导语", "contentRef": "m6/m6_questions"},
+        {"id": "myera_card", "type": "text", "label": "年代卡固定字句", "contentRef": "m6/m6_card"},
+        {"id": "myera_image", "type": "image", "label": "年代卡配图（可选）", "asset": ""}
+      ]
+    },
+    {
+      "id": "quiz",
+      "name": "四选一辨认",
+      "kind": "quiz",
+      "enabled": true,
+      "slots": [
+        {"id": "quiz_guide", "type": "text", "label": "辨认引导语", "contentRef": "m7/m7_quiz"},
+        {"id": "quiz_cards", "type": "quiz", "label": "拆字辨认题", "dataRef": "data/quiz_cards.json"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字根旧梦 · UI 视觉稿（仅预览）</title>
+<style>
+:root{--bg:#151411;--surface:#211D18;--surface2:#2C2620;--ink:#F2E8D5;--muted:#A89B86;--line:#3C342A;--accent:#C8AE88;--gold:#8E744C;--green:#8EE4B2;--paper:#F2E8D5;--inkpaper:#2A2520}
+*{box-sizing:border-box}body{margin:0;background:#0E0D0B;color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.top{max-width:1720px;margin:0 auto;padding:26px 26px 8px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:1px}.sub{color:var(--muted);font-size:12px}
+.strip{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.chip{display:flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface2);font-size:10px;color:var(--muted)}
+.chip img{width:26px;height:26px;object-fit:contain}
+.wrap{max-width:1720px;margin:0 auto;padding:12px 26px 60px;display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-size:11px;color:var(--muted);text-align:center;max-width:390px}
+.cap b{color:var(--accent);display:block;font-size:12px;margin-bottom:2px}
+.phone{width:390px;height:844px;border-radius:38px;border:2px solid #4E4437;overflow:hidden;position:relative;background:var(--bg) url('../assets/images/app_background.jpg') center/cover no-repeat;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.phone::after{content:"";position:absolute;left:50%;top:9px;transform:translateX(-50%);width:96px;height:20px;border-radius:99px;background:#0A0908;opacity:.85;pointer-events:none}
+.screen{position:relative;width:100%;height:100%;padding:44px 22px 96px;display:flex;flex-direction:column;z-index:1}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:78px;padding:8px 14px 22px;display:flex;background:rgba(21,20,17,.94);border-top:1px solid var(--line);backdrop-filter:blur(12px);z-index:3}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.48}
+.tab.on{opacity:1}.ti{width:38px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.tab.on .ti{background:rgba(200,174,136,.14)}
+.tab img{width:22px;height:22px;object-fit:contain}
+.tab span{font-size:10px;letter-spacing:1px;color:var(--muted)}
+.tab.on span{color:var(--ink)}
+.cover .screen{padding-bottom:28px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.bar .ic{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:rgba(33,29,24,.7);border:1px solid var(--line)}
+.bar .ic img{width:20px;height:20px;object-fit:contain}
+.bar .t{font-size:14px;letter-spacing:2px;flex:1}
+.bar .n{font:11px 'SF Mono',monospace;color:var(--muted)}
+.deco{position:absolute;pointer-events:none;z-index:0;object-fit:contain}
+.hero{margin-top:48px;text-align:center;position:relative;z-index:1}
+.hero .mark{font-size:12px;letter-spacing:6px;color:var(--gold)}
+.hero h2{font-size:48px;letter-spacing:12px;margin:12px 0 4px;font-weight:600;color:var(--ink)}
+.hero p{font-size:12px;color:var(--muted);letter-spacing:3px;margin:0}
+.entries{margin-top:auto;display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+.entry{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;background:rgba(33,29,24,.88);border:1px solid var(--line)}
+.entry .ic{width:26px;height:26px;object-fit:contain}.entry .tx{flex:1}
+.entry .tx b{display:block;font-size:15px;font-weight:600}.entry .tx span{font-size:11px;color:var(--muted)}
+.entry .ar{color:var(--gold);font-size:16px}
+.foot{text-align:center;font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:14px;position:relative;z-index:1}
+.paper{position:relative;background:var(--paper);color:var(--inkpaper);border-radius:8px;padding:22px 18px;box-shadow:0 10px 24px rgba(0,0,0,.4);overflow:hidden}
+.paper .corner{position:absolute;right:-8px;top:-8px;width:130px;height:130px;opacity:.9;pointer-events:none}
+.paper .idx{font:10px 'SF Mono',monospace;color:#8A7A62;letter-spacing:2px}
+.paper .big{font-size:96px;line-height:1.2;text-align:center;margin:6px 0 8px;font-weight:500}
+.paper .code{text-align:center;font:12px 'SF Mono',monospace;color:#7A6A52;letter-spacing:4px}
+.steps{display:flex;gap:10px;justify-content:center;margin-top:18px;position:relative;z-index:1}
+.step{width:76px;text-align:center}
+.key{height:60px;border-radius:10px;background:linear-gradient(180deg,#D8C2A0,#C8AE88);color:#2A2520;border:1px solid #8E744C;box-shadow:0 4px 0 #6E5837;display:flex;align-items:center;justify-content:center;font-size:30px;font-family:'WubiRoot',serif}
+.key.zone-横{background:#B88D5A}.key.zone-竖{background:#6E9E82}.key.zone-撇{background:#7E9CB8}.key.zone-捺{background:#C08972}.key.zone-折{background:#A88BB0}
+.step .kk{font:11px 'SF Mono',monospace;color:var(--muted);margin-top:6px;letter-spacing:2px}
+.note{margin-top:auto;text-align:center;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.quizhead{text-align:center;margin:18px 0 12px;position:relative;z-index:1}
+.quizhead .q{font-size:82px;line-height:1.1}
+.quizhead .hint{font-size:11px;color:var(--muted);letter-spacing:2px}
+.opts{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;background:rgba(33,29,24,.92);border:1px solid var(--line)}
+.opt.sel{border-color:var(--green);background:rgba(19,42,31,.9)}
+.opt .lb{width:24px;height:24px;border-radius:6px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:11px 'SF Mono',monospace;color:var(--accent)}
+.opt.sel .lb{background:var(--green);color:#0E1C14;border-color:var(--green)}
+.opt .sq{display:flex;gap:5px;flex:1}
+.opt .sq i{font-style:normal;min-width:34px;height:30px;border-radius:5px;background:var(--surface2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-family:'WubiRoot',serif}
+.opt .sq i em{font:9px 'SF Mono',monospace;color:var(--muted);margin-left:2px}
+.feedback{margin-top:12px;padding:9px 12px;border-radius:8px;border:1px solid #335B48;background:rgba(14,34,24,.88);color:var(--green);font-size:11px;display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+.feedback img{width:44px;height:26px;object-fit:contain}
+.objscroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;margin-right:-6px;padding-right:6px;position:relative;z-index:1}
+.objscroll::-webkit-scrollbar{display:none}
+.objgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;position:relative;z-index:1}
+.obj{border-radius:10px;background:rgba(33,29,24,.9);border:1px solid var(--line);padding:8px;position:relative}
+.obj img.main{width:100%;aspect-ratio:1;object-fit:contain;background:#151411;border-radius:6px;display:none}
+.obj.has img.main{display:block}
+.obj .ph{display:none;width:100%;aspect-ratio:1;border-radius:6px;border:1px dashed #5C5041;background:rgba(21,20,17,.75);align-items:center;justify-content:center;flex-direction:column;gap:4px;text-align:center;padding:8px}
+.obj:not(.has) .ph{display:flex}
+.obj .ph b{font-size:11px;color:var(--gold);letter-spacing:2px}
+.obj .ph code{font:9px 'SF Mono',monospace;color:var(--muted);word-break:break-all;line-height:1.4}
+.obj .nm{font-size:11px;margin-top:6px;color:var(--ink)}
+.obj .yr{font:10px 'SF Mono',monospace;color:var(--gold)}
+</style></head><body>
+<div class="top"><h1>字根旧梦 · UI 视觉稿</h1>
+<div class="sub">仅静态界面预览，不改动 App 运行时文件 · 使用真实拆字数据（wubi86_3500.json / quiz_cards.json）与本批透明小元素 · 配色按 design.json</div>
+<div class="strip" id="strip"></div></div>
+<div class="wrap">
+
+<!-- 1 封面 / 首页 -->
+<div class="col"><div class="phone cover">
+  <img class="deco" data-src="assets/decor/el_04_green_wave.png" style="width:220px;right:-40px;top:70px;opacity:.45">
+  <img class="deco" data-src="assets/decor/el_05_gold_target.png" style="width:250px;left:70px;top:150px;opacity:.22">
+  <div class="screen">
+    <div class="bar"><div class="ic"><img data-src="assets/icons/ui/ui_info.png" alt=""></div><div class="t">字根旧梦</div><div class="n">1986 —</div></div>
+    <div class="hero">
+      <img data-src="assets/decor/el_01_reticle.png" style="width:118px;height:118px;margin:0 auto 8px;display:block;opacity:.9" alt="">
+      <div class="mark">W U B I · 8 6</div><h2>字根旧梦</h2><p>一键一字 · 旧时光</p>
+    </div>
+    <div class="entries">
+      <div class="entry"><img class="ic" data-src="assets/icons/ui/ui_splits.png" alt=""><div class="tx"><b>拆字陈列</b><span>看看这个字是怎么拆开的</span></div><span class="ar">›</span></div>
+      <div class="entry"><img class="ic" data-src="assets/icons/ui/ui_quiz.png" alt=""><div class="tx"><b>四选一辨认</b><span>随机出题 · 不计分</span></div><span class="ar">›</span></div>
+      <div class="entry"><img class="ic" data-src="assets/decor/el_06_floppy.png" alt=""><div class="tx"><b>老物件陈列</b><span>贴纸、软盘、绿屏与打字通</span></div><span class="ar">›</span></div>
+    </div>
+    <div class="foot">纯本地 · 不联网 · 无账号 · 无广告</div>
+  </div>
+</div><div class="cap"><b>屏幕 1 · 封面 / 首页</b>el_01_reticle · el_04_green_wave · el_05_gold_target · el_06_floppy · ui_info / ui_splits / ui_quiz</div></div>
+
+<!-- 2 拆字陈列 -->
+<div class="col"><div class="phone">
+  <img class="deco" data-src="assets/decor/el_03_dot_matrix.png" style="width:160px;right:-24px;bottom:90px;opacity:.35">
+  <div class="screen">
+    <div class="bar"><div class="ic"><img data-src="assets/icons/ui/ui_back.png" alt=""></div><div class="t">拆字陈列</div><div class="n">1087 / 3500</div></div>
+    <div class="paper">
+      <img class="corner" data-src="assets/decor/el_02_taped_note.png" alt="">
+      <div class="idx">通用规范汉字表 · 一级字</div>
+      <div class="big">明</div>
+      <div class="code">J E G · 二级简码 JE</div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="key">日</div><div class="kk">J 键</div></div>
+      <div class="step"><div class="key">月</div><div class="kk">E 键</div></div>
+      <div class="step"><div class="key zone-横">󰀝</div><div class="kk">G 键</div></div>
+    </div>
+    <div class="note">只把字拆开看看 · 不计时 · 不评分</div>
+  </div>
+  <div class="tabbar">
+    <div class="tab on"><div class="ti"><img data-src="assets/icons/ui/ui_splits.png" alt=""></div><span>拆字</span></div>
+    <div class="tab"><div class="ti"><img data-src="assets/icons/ui/ui_quiz.png" alt=""></div><span>辨认</span></div>
+    <div class="tab"><div class="ti"><img data-src="assets/icons/ui/ui_objects.png" alt=""></div><span>旧物</span></div>
+  </div>
+</div><div class="cap"><b>屏幕 2 · 拆字陈列</b>el_02_taped_note · el_03_dot_matrix · 真实数据「明」JEG；字根字形由随附 OTF 渲染</div></div>
+
+<!-- 3 四选一辨认 -->
+<div class="col"><div class="phone">
+  <img class="deco" data-src="assets/decor/el_05_gold_target.png" style="width:220px;left:85px;top:120px;opacity:.18">
+  <div class="screen">
+    <div class="bar"><div class="ic"><img data-src="assets/icons/ui/ui_back.png" alt=""></div><div class="t">四选一辨认</div><div class="ic"><img data-src="assets/icons/ui/ui_shuffle.png" alt=""></div></div>
+    <div class="quizhead"><div class="q">明</div><div class="hint">哪一组是它的拆字？</div></div>
+    <div class="opts">
+      <div class="opt"><span class="lb">A</span><span class="sq"><i style="font-size:10px">字根·K<em>K</em></i><i>月<em>E</em></i><i style="font-size:10px">识别码<em>G</em></i></span></div>
+      <div class="opt sel"><span class="lb">B</span><span class="sq"><i>日<em>J</em></i><i>月<em>E</em></i><i style="font-size:10px">识别码<em>G</em></i></span></div>
+      <div class="opt"><span class="lb">C</span><span class="sq"><i>月<em>E</em></i><i>日<em>J</em></i><i style="font-size:10px">识别码<em>G</em></i></span></div>
+      <div class="opt"><span class="lb">D</span><span class="sq"><i>目<em>H</em></i><i>月<em>E</em></i><i style="font-size:10px">识别码<em>G</em></i></span></div>
+    </div>
+    <div class="feedback"><img data-src="assets/decor/el_08_green_streak.png" alt=""><span>对了，不加分 · 只是一起认认字</span></div>
+    <div class="note">随机出题 · 不计分 · 无错题本</div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><div class="ti"><img data-src="assets/icons/ui/ui_splits.png" alt=""></div><span>拆字</span></div>
+    <div class="tab on"><div class="ti"><img data-src="assets/icons/ui/ui_quiz.png" alt=""></div><span>辨认</span></div>
+    <div class="tab"><div class="ti"><img data-src="assets/icons/ui/ui_objects.png" alt=""></div><span>旧物</span></div>
+  </div>
+</div><div class="cap"><b>屏幕 3 · 四选一辨认</b>el_05_gold_target · el_08_green_streak · ui_back / ui_shuffle · 真实题目 Q864「明」</div></div>
+
+<!-- 4 老物件 -->
+<div class="col"><div class="phone">
+  <img class="deco" data-src="assets/decor/el_01_reticle.png" style="width:130px;right:-20px;top:80px;opacity:.2">
+  <div class="screen">
+    <div class="bar"><div class="ic"><img data-src="assets/icons/ui/ui_back.png" alt=""></div><div class="t">老物件陈列</div><div class="n" id="objcount">01 — 14</div></div>
+    <div class="objscroll"><div class="objgrid" id="objgrid"></div></div>
+    <div class="note" style="margin-top:10px">老照片与旧物件 · 只作陈列与纪念</div>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><div class="ti"><img data-src="assets/icons/ui/ui_splits.png" alt=""></div><span>拆字</span></div>
+    <div class="tab"><div class="ti"><img data-src="assets/icons/ui/ui_quiz.png" alt=""></div><span>辨认</span></div>
+    <div class="tab on"><div class="ti"><img data-src="assets/icons/ui/ui_objects.png" alt=""></div><span>旧物</span></div>
+  </div>
+</div><div class="cap"><b>屏幕 4 · 老物件陈列</b>14 条全列出（01—06 已配图，07—14 显示待配图与目标路径）；图片放进 assets/objects/ 并刷新本页即自动显示</div></div>
+
+</div>
+<script id="objects" type="application/json">[{"no":"01","name":"字根表贴纸","year":"1983—","path":"assets/objects/01_m5_字根表贴纸.png"},{"no":"02","name":"机械键盘","year":"80—90 年代","path":"assets/objects/02_m5_机械键盘.png"},{"no":"03","name":"3.5 寸软盘","year":"90 年代","path":"assets/objects/03_m5_3.5_寸软盘.png"},{"no":"04","name":"CCDOS 绿屏","year":"1983—","path":"assets/objects/04_m5_CCDOS_绿屏.png"},{"no":"05","name":"WPS 1.0","year":"1989","path":"assets/objects/05_m5_WPS_1.0.png"},{"no":"06","name":"金山打字通","year":"90 年代末起","path":"assets/objects/06_m5_金山打字通.png"},{"no":"07","name":"5.25 寸大软盘","year":"80 年代","path":"assets/objects/07_m5_5.25_寸大软盘.png"},{"no":"08","name":"针式打印机与连续打印纸","year":"90 年代","path":"assets/objects/08_m5_针式打印机与连续打印纸.png"},{"no":"09","name":"286 机箱与绿屏","year":"80—90 年代","path":"assets/objects/09_m5_286_机箱与绿屏.png"},{"no":"10","name":"UCDOS","year":"90 年代","path":"assets/objects/10_m5_UCDOS.png"},{"no":"11","name":"汉卡","year":"80—90 年代","path":"assets/objects/11_m5_汉卡.png"},{"no":"12","name":"智能 ABC","year":"1991","path":"assets/objects/12_m5_智能_ABC.png"},{"no":"13","name":"五笔教材 / 手抄口诀本","year":"80—90 年代","path":"assets/objects/13_m5_五笔教材_手抄口诀本.png"},{"no":"14","name":"四通中英文打字机","year":"1986—1996","path":"assets/objects/14_m5_四通中英文打字机.png"}]</script>
+<script>
+const APP='忆五笔' /* 文件夹名，用于本地接口；显示名为「字根旧梦」 */;
+const src=p=>location.protocol.startsWith('http')
+  ?'/api/file?'+new URLSearchParams({app:APP,path:p})
+  :'../'+p;
+const st=document.createElement('style');
+st.textContent="@font-face{font-family:'WubiRoot';src:url('"+src('assets/fonts/wubi-lex-etymon-v5.otf')+"')}";
+document.head.appendChild(st);
+document.querySelectorAll('[data-src]').forEach(el=>{el.src=src(el.dataset.src)});
+const OBJECTS=JSON.parse(document.getElementById('objects').textContent);
+(function(){
+  const grid=document.getElementById('objgrid'), cnt=document.getElementById('objcount');
+  let ok=0;
+  window.__objLoaded=()=>{ok++;cnt.textContent='已配图 '+ok+' / '+OBJECTS.length};
+  grid.innerHTML=OBJECTS.map(o=>
+    '<div class="obj" id="obj-'+o.no+'">'+
+      '<img class="main" data-src="'+o.path+'" alt="'+o.name+'" onload="this.parentNode.classList.add(\'has\');window.__objLoaded()">'+
+      '<div class="ph"><b>待配图</b><code>'+o.path+'</code></div>'+
+      '<div class="nm">'+o.name+'</div><div class="yr">m5 · '+o.no+(o.year?' · '+o.year:'')+'</div>'+
+    '</div>'
+  ).join('');
+  grid.querySelectorAll('[data-src]').forEach(el=>{el.src=src(el.dataset.src)});
+})();
+
+const stripItems=[
+ ...['reticle','taped_note','dot_matrix','green_wave','gold_target','floppy','keycap','green_streak','frame'].map((n,i)=>'assets/decor/el_'+String(i+1).padStart(2,'0')+'_'+n+'.png'),
+ ...['ui_back','ui_splits','ui_quiz','ui_shuffle','ui_info','ui_objects'].map(n=>'assets/icons/ui/'+n+'.png')
+];
+document.getElementById('strip').innerHTML=stripItems.map(p=>'<div class="chip"><img src="'+src(p)+'" alt=""><span>'+p.split('/').pop()+'</span></div>').join('');
+</script></body></html>

@@ -1,0 +1,30 @@
+{
+  "_note": "展示层逐字根解析 data/wubi86_3500.json 的 roots 与 steps[].root：命中本表 code 时用 image 透明 PNG 渲染（128x128 画布，黑字透明底，可按需着色），其余字根继续由 assets/fonts/wubi-lex-etymon-v5.otf 显示。原 roots 字符串保留不改，便于回溯字源。",
+  "canvas": 128,
+  "glyphs": {
+    "U+E816": {
+      "label": "𠂇（大字头）",
+      "image": "assets/root_glyphs/E816.png",
+      "source": "用户提供的手绘字根图（去白底）",
+      "affectedChars": 63,
+      "chars": "丈友尤左右布龙仗戎在有存灰优扰杖尬佐佑希犹忧宏拢拔若郁垄咙肴庞怖宠茬荐炭胧恢绒匿贼贿爱诺盔聋袭笼淆隋堕随惹椭雄跋稀惰尴碳辣稽髓",
+      "inSteps": 61
+    },
+    "U+E826": {
+      "label": "龵（手字头）",
+      "image": "assets/root_glyphs/E826.png",
+      "source": "用户提供的手绘字根图（去白底）",
+      "affectedChars": 5,
+      "chars": "拜看养掰湃",
+      "inSteps": 5
+    },
+    "U+E82B": {
+      "label": "牜（牛字旁）",
+      "image": "assets/root_glyphs/E82B.png",
+      "source": "用户提供的手绘字根图（去白底）",
+      "affectedChars": 1,
+      "chars": "牲",
+      "inSteps": 1
+    }
+  }
+}

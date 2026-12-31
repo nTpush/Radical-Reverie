@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+*.swp
+
+# Xcode 用户态与构建产物
+ZiGenJiuMeng.xcodeproj/project.xcworkspace/xcuserdata/
+ZiGenJiuMeng.xcodeproj/xcuserdata/
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# 沙盒临时
+*.tmp
