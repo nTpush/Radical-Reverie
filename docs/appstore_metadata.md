@@ -69,3 +69,17 @@
 
 如需联系：1095950397@qq.com
 ```
+
+## App 隐私（隐私标签）填写结论
+
+- Privacy Policy URL（必填）：`https://raw.githubusercontent.com/nTpush/Radical-Reverie/main/docs/privacy_policy.md`
+- 隐私标签：选择「**不收集数据（Data Not Collected）**」——App 无任何数据收集，因此无需逐项声明数据类型。
+- 权限目的字符串：无需填写（App 不请求任何权限）。
+
+## 本地化与分类结论
+
+- Subtitle（简体中文，≤30 字符）：`把字慢慢拆开看看 · 五笔86纪念册`
+- Subtitle（en-US）：`Split characters, remember the times`
+- Category：Primary = 教育（Education）；Secondary 可选 图书（Books）或 工具（Utilities）。
+- Content Rights：选「本 App 不包含第三方内容（No）」。
+- License Agreement：保持 Apple's Standard License Agreement 默认。
