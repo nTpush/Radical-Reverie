@@ -250,7 +250,7 @@ struct BottomTabBar: View {
                         ZStack {
                             if selected == tab {
                                 RoundedRectangle(cornerRadius: 8)
-                                    .fill(Theme.accent.opacity(0.14))
+                                    .fill(Theme.accent.opacity(0.18))
                             }
                             if let img = bundledImage("assets/icons/ui/\(tab.icon).png") {
                                 Image(uiImage: img)
@@ -258,7 +258,7 @@ struct BottomTabBar: View {
                                     .resizable()
                                     .scaledToFit()
                                     .frame(width: 22, height: 22)
-                                    .foregroundColor(selected == tab ? Theme.ink : Theme.inkMuted)
+                                    .foregroundColor(selected == tab ? Theme.accent : Theme.inkMuted)
                             }
                         }
                         .frame(width: 38, height: 30)

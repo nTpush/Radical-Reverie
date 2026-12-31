@@ -26,6 +26,7 @@ struct QuizView: View {
                     Text(card.char)
                         .font(.system(size: 82))
                         .foregroundColor(Theme.ink)
+                        .shadow(color: Color(hex: 0x000000).opacity(0.45), radius: 10, x: 0, y: 4)
                     Text("哪一组是它的拆字？")
                         .font(.system(size: 11))
                         .tracking(2)
@@ -35,53 +36,18 @@ struct QuizView: View {
                 .padding(.bottom, 16)
                 .opacity(contentOpacity)
 
-                VStack(spacing: 8) {
+                VStack(spacing: 12) {
                     ForEach(card.options, id: \.label) { option in
                         Button {
                             withAnimation(.easeOut(duration: reduceMotion ? 0 : 0.20)) {
                                 chosen = option.label
                             }
                         } label: {
-                            HStack(spacing: 10) {
-                                ZStack {
-                                    RoundedRectangle(cornerRadius: 6)
-                                        .fill(chosen == option.label ? Theme.green : Theme.surface2)
-                                        .overlay(RoundedRectangle(cornerRadius: 6).stroke(Theme.line, lineWidth: 1))
-                                    Text(option.label)
-                                        .font(.system(size: 11, design: .monospaced))
-                                        .foregroundColor(chosen == option.label ? Color(hex: 0x0E1C14) : Theme.accent)
-                                }
-                                .frame(width: 24, height: 24)
-                                HStack(spacing: 5) {
-                                    ForEach(Array(option.steps.enumerated()), id: \.offset) { _, step in
-                                        HStack(spacing: 2) {
-                                            Text(step.text)
-                                                .font(.system(size: step.text.count > 2 ? 10 : 15))
-                                                .foregroundColor(Theme.ink)
-                                            Text(step.key.uppercased())
-                                                .font(.system(size: 9, design: .monospaced))
-                                                .foregroundColor(Theme.inkMuted)
-                                        }
-                                        .padding(.horizontal, 5)
-                                        .frame(height: 30)
-                                        .background(Theme.surface2)
-                                        .overlay(RoundedRectangle(cornerRadius: 5).stroke(Theme.line, lineWidth: 1))
-                                        .clipShape(RoundedRectangle(cornerRadius: 5))
-                                    }
-                                }
-                                Spacer(minLength: 0)
-                            }
-                            .padding(.horizontal, 11)
-                            .padding(.vertical, 9)
-                            .background(chosen == option.label
-                                        ? Color(hex: 0x132A1F).opacity(0.9)
-                                        : Theme.surface.opacity(0.92))
-                            .overlay(RoundedRectangle(cornerRadius: 10)
-                                .stroke(chosen == option.label ? Theme.green : Theme.line, lineWidth: 1))
-                            .clipShape(RoundedRectangle(cornerRadius: 10))
-                            .animation(.easeOut(duration: reduceMotion ? 0 : 0.20), value: chosen)
+                            QuizOptionRow(option: option, selected: chosen == option.label)
+                                .animation(.easeOut(duration: reduceMotion ? 0 : 0.20), value: chosen)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(SoftPressStyle(scale: 0.98, opacity: 0.92))
+                        .accessibilityLabel("选项\(option.label)")
                     }
                 }
                 .opacity(contentOpacity)
@@ -164,5 +130,62 @@ struct QuizView: View {
             cardIndex = next
             withAnimation(.easeOut(duration: 0.22)) { contentOpacity = 1 }
         }
+    }
+}
+
+/// 辨认页单个选项行：字根用统一 RootGlyphView，键位字母按分区着色
+private struct QuizOptionRow: View {
+    let option: QuizOption
+    let selected: Bool
+
+    var body: some View {
+        HStack(spacing: 12) {
+            letterBadge
+            HStack(spacing: 6) {
+                ForEach(Array(option.steps.enumerated()), id: \.offset) { _, step in
+                    stepChip(step)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 13)
+        .padding(.vertical, 11)
+        .background(rowBackground)
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(borderColor, lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+
+    private var letterBadge: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 7)
+                .fill(selected ? Theme.green : Theme.surface2)
+                .overlay(RoundedRectangle(cornerRadius: 7).stroke(Theme.line, lineWidth: 1))
+            Text(option.label)
+                .font(.system(size: 12, weight: .semibold, design: .monospaced))
+                .foregroundColor(selected ? Color(hex: 0x0E1C14) : Theme.accent)
+        }
+        .frame(width: 28, height: 28)
+    }
+
+    private func stepChip(_ step: QuizStep) -> some View {
+        HStack(spacing: 5) {
+            RootGlyphView(text: step.text, size: 16, color: Theme.ink)
+            Text(step.key.uppercased())
+                .font(.system(size: 11, weight: .medium, design: .monospaced))
+                .foregroundColor(Theme.zoneColor(DataStore.shared.zone(for: step.key)))
+        }
+        .padding(.horizontal, 9)
+        .frame(height: 34)
+        .background(Theme.surface2)
+        .overlay(RoundedRectangle(cornerRadius: 7).stroke(Theme.line, lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: 7))
+    }
+
+    private var rowBackground: Color {
+        selected ? Color(hex: 0x132A1F).opacity(0.9) : Theme.surface.opacity(0.92)
+    }
+
+    private var borderColor: Color {
+        selected ? Theme.green : Theme.line
     }
 }

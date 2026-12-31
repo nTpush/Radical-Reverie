@@ -145,6 +145,7 @@ struct ExhibitView: View {
                         .fill(Theme.paper)
                         .overlay(RoundedRectangle(cornerRadius: 8)
                             .stroke(Theme.gold.opacity(0.4), lineWidth: 1))
+                        .shadow(color: Color(hex: 0x000000).opacity(0.45), radius: 16, x: 0, y: 8)
                 )
                 .overlay(alignment: .topTrailing) {
                     if let corner = bundledImage("assets/decor/el_02_taped_note.png") {
@@ -174,10 +175,12 @@ struct ExhibitView: View {
                         Text(useAll ? "全字库 · 3420" : "精选 · 30 字")
                             .font(.system(size: 11))
                             .foregroundColor(Theme.accent)
-                            .padding(.horizontal, 10).padding(.vertical, 6)
-                            .overlay(RoundedRectangle(cornerRadius: 6).stroke(Theme.line, lineWidth: 1))
+                            .padding(.horizontal, 12).padding(.vertical, 7)
+                            .background(Color(hex: 0x211D18).opacity(0.88))
+                            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Theme.line, lineWidth: 1))
+                            .clipShape(RoundedRectangle(cornerRadius: 8))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(SoftPressStyle())
                     Button { searchedEntry = nil; next() } label: {
                         HStack(spacing: 6) {
                             if let img = bundledImage("assets/icons/ui/ui_shuffle.png") {
@@ -187,10 +190,12 @@ struct ExhibitView: View {
                             }
                             Text("换一字").font(.system(size: 11)).foregroundColor(Theme.accent)
                         }
-                        .padding(.horizontal, 10).padding(.vertical, 6)
-                        .overlay(RoundedRectangle(cornerRadius: 6).stroke(Theme.line, lineWidth: 1))
+                        .padding(.horizontal, 12).padding(.vertical, 7)
+                        .background(Color(hex: 0x211D18).opacity(0.88))
+                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(Theme.line, lineWidth: 1))
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(SoftPressStyle())
                 }
                 .padding(.top, 14)
 
